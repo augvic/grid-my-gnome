@@ -1,0 +1,146 @@
+# Portuguese translation for Grid My GNOME.
+msgid ""
+msgstr ""
+"Project-Id-Version: Grid My GNOME\n"
+"Report-Msgid-Bugs-To: https://github.com/augvic/grid-my-gnome/issues\n"
+"PO-Revision-Date: 2026-12-07 00:00-0300\n"
+"Last-Translator: Augusto Viceli\n"
+"Language-Team: Portuguese\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:22
+msgid "Restore defaults"
+msgstr "Repor predefinições"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:45
+msgid "Restore all settings?"
+msgstr "Repor todas as definições?"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:46
+msgid "Every setting — language, grid, indicator and shortcuts — goes back to its original value. This cannot be undone."
+msgstr "Todas as definições — idioma, grelha, indicador e atalhos — voltam ao valor original. Não é possível anular."
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:48
+#: grid_my_gnome/preferences/general_page/shortcuts_group/shortcut_capture/index.ts:20
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:49
+msgid "Restore"
+msgstr "Repor"
+
+#: grid_my_gnome/preferences/general_page/index.ts:18
+msgid "General"
+msgstr "Geral"
+
+#: grid_my_gnome/preferences/general_page/index.ts:23
+msgid "Language"
+msgstr "Idioma"
+
+#: grid_my_gnome/preferences/general_page/index.ts:24
+msgid "Interface language"
+msgstr "Idioma da interface"
+
+#: grid_my_gnome/preferences/general_page/index.ts:24
+msgid "Applies right away"
+msgstr "Aplica-se de imediato"
+
+#: grid_my_gnome/preferences/general_page/index.ts:27
+msgid "Grid"
+msgstr "Grelha"
+
+#: grid_my_gnome/preferences/general_page/index.ts:28
+msgid "Wrap around at the ends"
+msgstr "Dar a volta nas extremidades"
+
+#: grid_my_gnome/preferences/general_page/index.ts:29
+msgid "Past the last row or column you come back to the first one"
+msgstr "Depois da última linha ou coluna, volta à primeira"
+
+#: grid_my_gnome/preferences/general_page/index.ts:32
+msgid "Appearance"
+msgstr "Aspeto"
+
+#: grid_my_gnome/preferences/general_page/index.ts:33
+msgid "Show the grid indicator when switching"
+msgstr "Mostrar o indicador da grelha ao trocar"
+
+#: grid_my_gnome/preferences/general_page/index.ts:34
+msgid "Indicator position"
+msgstr "Posição do indicador"
+
+#: grid_my_gnome/preferences/general_page/index.ts:35
+msgid "Right"
+msgstr "Direita"
+
+#: grid_my_gnome/preferences/general_page/index.ts:36
+msgid "Left"
+msgstr "Esquerda"
+
+#: grid_my_gnome/preferences/general_page/index.ts:37
+msgid "Top"
+msgstr "Topo"
+
+#: grid_my_gnome/preferences/general_page/index.ts:38
+msgid "Bottom"
+msgstr "Fundo"
+
+#: grid_my_gnome/preferences/general_page/index.ts:39
+msgid "Center"
+msgstr "Centro"
+
+#: grid_my_gnome/preferences/general_page/index.ts:50
+msgid "System default"
+msgstr "Predefinição do sistema"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:17
+msgid "Focus the workspace above"
+msgstr "Ir para a área de trabalho de cima"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:18
+msgid "Focus the workspace below"
+msgstr "Ir para a área de trabalho de baixo"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:19
+msgid "Focus the workspace on the left"
+msgstr "Ir para a área de trabalho da esquerda"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:20
+msgid "Focus the workspace on the right"
+msgstr "Ir para a área de trabalho da direita"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:21
+msgid "Move the window to the workspace above"
+msgstr "Mover a janela para a área de trabalho de cima"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:22
+msgid "Move the window to the workspace below"
+msgstr "Mover a janela para a área de trabalho de baixo"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:23
+msgid "Move the window to the workspace on the left"
+msgstr "Mover a janela para a área de trabalho da esquerda"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:24
+msgid "Move the window to the workspace on the right"
+msgstr "Mover a janela para a área de trabalho da direita"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:36
+msgid "Shortcuts"
+msgstr "Atalhos"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:44
+msgid "Disabled"
+msgstr "Desativado"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:48
+msgid "Restore default"
+msgstr "Repor predefinição"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/shortcut_capture/index.ts:18
+msgid "Press the new key combination.\nEsc cancels · Backspace disables the shortcut."
+msgstr "Prima a nova combinação de teclas.\nEsc cancela · Backspace desativa o atalho."

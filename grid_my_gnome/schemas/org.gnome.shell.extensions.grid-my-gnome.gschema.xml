@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="grid-my-gnome">
+  <schema id="org.gnome.shell.extensions.grid-my-gnome" path="/org/gnome/shell/extensions/grid-my-gnome/">
+
+    <!-- General -->
+    <key name="language" type="s">
+      <choices>
+        <choice value=""/>
+        <choice value="en"/>
+        <choice value="pt_BR"/>
+        <choice value="pt"/>
+        <choice value="es"/>
+        <choice value="fr"/>
+        <choice value="it"/>
+        <choice value="ru"/>
+      </choices>
+      <default>''</default>
+      <summary>Interface language ('' follows the system language)</summary>
+    </key>
+    <key name="wrap-around" type="b">
+      <default>false</default>
+      <summary>Wrap around at the ends</summary>
+      <description>Past the last row or column you come back to the first one.</description>
+    </key>
+    <key name="show-switcher-popup" type="b">
+      <default>true</default>
+      <summary>Show the workspace grid indicator</summary>
+    </key>
+    <key name="switcher-popup-position" type="s">
+      <choices>
+        <choice value="right"/>
+        <choice value="left"/>
+        <choice value="top"/>
+        <choice value="bottom"/>
+        <choice value="center"/>
+      </choices>
+      <default>'right'</default>
+      <summary>Where the workspace indicator appears</summary>
+    </key>
+
+    <!-- Shortcuts: written into GNOME's own workspace shortcuts while the extension runs -->
+    <key name="focus-workspace-up" type="as">
+      <default><![CDATA[['<Control><Alt>Up']]]></default>
+      <summary>Focus the workspace above</summary>
+    </key>
+    <key name="focus-workspace-down" type="as">
+      <default><![CDATA[['<Control><Alt>Down']]]></default>
+      <summary>Focus the workspace below</summary>
+    </key>
+    <key name="focus-workspace-left" type="as">
+      <default><![CDATA[['<Control><Alt>Left']]]></default>
+      <summary>Focus the workspace on the left</summary>
+    </key>
+    <key name="focus-workspace-right" type="as">
+      <default><![CDATA[['<Control><Alt>Right']]]></default>
+      <summary>Focus the workspace on the right</summary>
+    </key>
+    <key name="move-window-to-workspace-up" type="as">
+      <default><![CDATA[['<Control><Super><Alt>Up']]]></default>
+      <summary>Move the window to the workspace above</summary>
+    </key>
+    <key name="move-window-to-workspace-down" type="as">
+      <default><![CDATA[['<Control><Super><Alt>Down']]]></default>
+      <summary>Move the window to the workspace below</summary>
+    </key>
+    <key name="move-window-to-workspace-left" type="as">
+      <default><![CDATA[['<Control><Super><Alt>Left']]]></default>
+      <summary>Move the window to the workspace on the left</summary>
+    </key>
+    <key name="move-window-to-workspace-right" type="as">
+      <default><![CDATA[['<Control><Super><Alt>Right']]]></default>
+      <summary>Move the window to the workspace on the right</summary>
+    </key>
+
+    <!-- Internal state, never shown nor reset from the preferences -->
+    <key name="grid-columns" type="i">
+      <default>0</default>
+      <summary>Width of the workspace grid, kept across restarts of the shell</summary>
+    </key>
+    <key name="saved-gnome-shortcuts" type="s">
+      <default>''</default>
+      <summary>GNOME's own workspace shortcuts as they were before the extension, restored when it is turned off</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,27 @@
+/* switcher_popup/: the workspace grid indicator shown on every switch. */
+.grid-my-gnome-switcher {
+    background-color: rgba(24, 24, 30, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 10px;
+    spacing: 7px;
+}
+
+.grid-my-gnome-row {
+    spacing: 7px;
+}
+
+.grid-my-gnome-dot {
+    width: 16px;
+    height: 10px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.grid-my-gnome-dot.occupied {
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.grid-my-gnome-dot:active {
+    background-color: -st-accent-color;
+}

@@ -1,0 +1,146 @@
+# French translation for Grid My GNOME.
+msgid ""
+msgstr ""
+"Project-Id-Version: Grid My GNOME\n"
+"Report-Msgid-Bugs-To: https://github.com/augvic/grid-my-gnome/issues\n"
+"PO-Revision-Date: 2026-12-07 00:00-0300\n"
+"Last-Translator: Augusto Viceli\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:22
+msgid "Restore defaults"
+msgstr "Restaurer les valeurs par défaut"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:45
+msgid "Restore all settings?"
+msgstr "Restaurer tous les paramètres ?"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:46
+msgid "Every setting — language, grid, indicator and shortcuts — goes back to its original value. This cannot be undone."
+msgstr "Chaque paramètre — langue, grille, indicateur et raccourcis — revient à sa valeur d’origine. Cette action est irréversible."
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:48
+#: grid_my_gnome/preferences/general_page/shortcuts_group/shortcut_capture/index.ts:20
+msgid "Cancel"
+msgstr "Annuler"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:49
+msgid "Restore"
+msgstr "Restaurer"
+
+#: grid_my_gnome/preferences/general_page/index.ts:18
+msgid "General"
+msgstr "Général"
+
+#: grid_my_gnome/preferences/general_page/index.ts:23
+msgid "Language"
+msgstr "Langue"
+
+#: grid_my_gnome/preferences/general_page/index.ts:24
+msgid "Interface language"
+msgstr "Langue de l’interface"
+
+#: grid_my_gnome/preferences/general_page/index.ts:24
+msgid "Applies right away"
+msgstr "S’applique immédiatement"
+
+#: grid_my_gnome/preferences/general_page/index.ts:27
+msgid "Grid"
+msgstr "Grille"
+
+#: grid_my_gnome/preferences/general_page/index.ts:28
+msgid "Wrap around at the ends"
+msgstr "Boucler aux extrémités"
+
+#: grid_my_gnome/preferences/general_page/index.ts:29
+msgid "Past the last row or column you come back to the first one"
+msgstr "Après la dernière ligne ou colonne, on revient à la première"
+
+#: grid_my_gnome/preferences/general_page/index.ts:32
+msgid "Appearance"
+msgstr "Apparence"
+
+#: grid_my_gnome/preferences/general_page/index.ts:33
+msgid "Show the grid indicator when switching"
+msgstr "Afficher l’indicateur de la grille lors du changement"
+
+#: grid_my_gnome/preferences/general_page/index.ts:34
+msgid "Indicator position"
+msgstr "Position de l’indicateur"
+
+#: grid_my_gnome/preferences/general_page/index.ts:35
+msgid "Right"
+msgstr "Droite"
+
+#: grid_my_gnome/preferences/general_page/index.ts:36
+msgid "Left"
+msgstr "Gauche"
+
+#: grid_my_gnome/preferences/general_page/index.ts:37
+msgid "Top"
+msgstr "Haut"
+
+#: grid_my_gnome/preferences/general_page/index.ts:38
+msgid "Bottom"
+msgstr "Bas"
+
+#: grid_my_gnome/preferences/general_page/index.ts:39
+msgid "Center"
+msgstr "Centre"
+
+#: grid_my_gnome/preferences/general_page/index.ts:50
+msgid "System default"
+msgstr "Langue du système"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:17
+msgid "Focus the workspace above"
+msgstr "Aller à l’espace de travail du haut"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:18
+msgid "Focus the workspace below"
+msgstr "Aller à l’espace de travail du bas"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:19
+msgid "Focus the workspace on the left"
+msgstr "Aller à l’espace de travail de gauche"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:20
+msgid "Focus the workspace on the right"
+msgstr "Aller à l’espace de travail de droite"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:21
+msgid "Move the window to the workspace above"
+msgstr "Déplacer la fenêtre vers l’espace de travail du haut"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:22
+msgid "Move the window to the workspace below"
+msgstr "Déplacer la fenêtre vers l’espace de travail du bas"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:23
+msgid "Move the window to the workspace on the left"
+msgstr "Déplacer la fenêtre vers l’espace de travail de gauche"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:24
+msgid "Move the window to the workspace on the right"
+msgstr "Déplacer la fenêtre vers l’espace de travail de droite"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:36
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:44
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:48
+msgid "Restore default"
+msgstr "Restaurer la valeur par défaut"
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/shortcut_capture/index.ts:18
+msgid "Press the new key combination.\nEsc cancels · Backspace disables the shortcut."
+msgstr "Appuyez sur la nouvelle combinaison de touches.\nÉchap annule · Retour arrière désactive le raccourci."

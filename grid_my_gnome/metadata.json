@@ -1,0 +1,11 @@
+{
+  "uuid": "grid-my-gnome@augvic",
+  "name": "Grid My GNOME",
+  "description": "A dynamic two-dimensional grid of workspaces: left/right along the rows, up/down along the columns (Ctrl+Alt+arrows, Ctrl+Super+Alt+arrows to carry the window), always one empty row at the bottom and one empty column on the right, three-finger swipes on both axes and an overview showing the neighbors on every side.",
+  "shell-version": ["51"],
+  "session-modes": ["user", "unlock-dialog"],
+  "settings-schema": "org.gnome.shell.extensions.grid-my-gnome",
+  "gettext-domain": "grid-my-gnome",
+  "version-name": "1.0.0",
+  "url": "https://github.com/augvic/grid-my-gnome"
+}

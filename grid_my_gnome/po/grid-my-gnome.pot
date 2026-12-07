@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Grid My GNOME package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Grid My GNOME\n"
+"Report-Msgid-Bugs-To: https://github.com/augvic/grid-my-gnome/issues\n"
+"POT-Creation-Date: 2026-12-07 10:21-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:22
+msgid "Restore defaults"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:45
+msgid "Restore all settings?"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:46
+msgid "Every setting — language, grid, indicator and shortcuts — goes back to its original value. This cannot be undone."
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:48
+#: grid_my_gnome/preferences/general_page/shortcuts_group/shortcut_capture/index.ts:20
+msgid "Cancel"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/defaults_reset/index.ts:49
+msgid "Restore"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:18
+msgid "General"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:23
+msgid "Language"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:24
+msgid "Interface language"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:24
+msgid "Applies right away"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:27
+msgid "Grid"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:28
+msgid "Wrap around at the ends"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:29
+msgid "Past the last row or column you come back to the first one"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:32
+msgid "Appearance"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:33
+msgid "Show the grid indicator when switching"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:34
+msgid "Indicator position"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:35
+msgid "Right"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:36
+msgid "Left"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:37
+msgid "Top"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:38
+msgid "Bottom"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:39
+msgid "Center"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/index.ts:50
+msgid "System default"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:17
+msgid "Focus the workspace above"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:18
+msgid "Focus the workspace below"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:19
+msgid "Focus the workspace on the left"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:20
+msgid "Focus the workspace on the right"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:21
+msgid "Move the window to the workspace above"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:22
+msgid "Move the window to the workspace below"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:23
+msgid "Move the window to the workspace on the left"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:24
+msgid "Move the window to the workspace on the right"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:36
+msgid "Shortcuts"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:44
+msgid "Disabled"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/index.ts:48
+msgid "Restore default"
+msgstr ""
+
+#: grid_my_gnome/preferences/general_page/shortcuts_group/shortcut_capture/index.ts:18
+msgid ""
+"Press the new key combination.\n"
+"Esc cancels · Backspace disables the shortcut."
+msgstr ""

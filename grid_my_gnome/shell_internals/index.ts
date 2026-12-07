@@ -1,0 +1,186 @@
+import type Clutter from 'gi://Clutter';
+import type GObject from 'gi://GObject';
+import type Meta from 'gi://Meta';
+import type Shell from 'gi://Shell';
+import type St from 'gi://St';
+
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import { Workspace } from 'resource:///org/gnome/shell/ui/workspace.js';
+import { WorkspacesView } from 'resource:///org/gnome/shell/ui/workspacesView.js';
+
+/** GNOME Shell's TouchpadSwipeGesture (ui/swipeTracker.js), the part this extension uses. */
+export interface TouchpadGestureInternals extends GObject.Object {
+    /** 0 none, 1 pending (direction not decided yet), 2 handling, 3 ignored. */
+    readonly _state: number;
+    _handleEvent(actor: Clutter.Actor, event: Clutter.Event): boolean;
+}
+
+/** GNOME Shell's SwipeTracker (ui/swipeTracker.js), the part this extension uses. */
+export interface SwipeTrackerInternals {
+    orientation: Clutter.Orientation;
+    readonly _touchpadGesture: TouchpadGestureInternals;
+}
+
+/** GNOME Shell's ThumbnailsBox (ui/workspaceThumbnail.js), the part this extension uses. */
+export interface ThumbnailsBoxInternals {
+    _shouldShow: boolean;
+    _updateShouldShow(): void;
+    notify(property: string): void;
+}
+
+/** GNOME Shell's WorkspaceAnimationController (ui/workspaceAnimation.js), the part this extension uses. */
+export interface WorkspaceAnimationInternals {
+    readonly _swipeTracker: SwipeTrackerInternals;
+    readonly _switchData: object | null;
+    animateSwitch(from: number, to: number, direction: Meta.MotionDirection, onComplete: () => void): void;
+    _prepareWorkspaceSwitch(workspaceIndices?: number[]): void;
+    _finishWorkspaceSwitch(switchData: object): void;
+}
+
+/** GNOME Shell's WindowManager (ui/windowManager.js), the part this extension uses. */
+export interface WindowManagerInternals {
+    actionMoveWorkspace(workspace: Meta.Workspace): void;
+    actionMoveWindow(window: Meta.Window, workspace: Meta.Workspace): void;
+    setCustomKeybindingHandler(name: string, modes: Shell.ActionMode, handler: Meta.KeyHandlerFunc): void;
+    _showWorkspaceSwitcher: Meta.KeyHandlerFunc;
+    readonly _workspaceAnimation: WorkspaceAnimationInternals;
+}
+
+/** A value GNOME animates (St.Adjustment / OverviewAdjustment): only its current value is read. */
+export interface AdjustmentInternals {
+    readonly value: number;
+}
+
+/** GNOME Shell's WorkspacesView (ui/workspacesView.js), the part this extension uses. */
+export interface WorkspacesViewInternals extends St.Widget {
+    readonly _workspaces: St.Widget[];
+    readonly _monitorIndex: number;
+    readonly _fitModeAdjustment: AdjustmentInternals;
+    readonly _overviewAdjustment: AdjustmentInternals;
+    _getInitialBoxes(box: Clutter.ActorBox): [Clutter.ActorBox, Clutter.ActorBox];
+    _updateVisibility(): void;
+}
+
+/** GNOME Shell's Workspace (ui/workspace.js): the actor the overview places, one per workspace. */
+export interface WorkspaceActorInternals extends St.Widget {
+    allocate_align_fill(box: Clutter.ActorBox, xAlign: number, yAlign: number, xFill: boolean, yFill: boolean): void;
+}
+
+/** GNOME Shell's WorkspaceIndicators (ui/panel.js): the dots, one per workspace, in the Activities button. */
+export interface ActivitiesIndicatorsInternals extends St.BoxLayout {
+    _updateExpansion(): void;
+}
+
+/** One of those dots; `destroying` while it shrinks away after its workspace was removed. */
+interface WorkspaceDotInternals extends Clutter.Actor {
+    readonly destroying?: boolean;
+}
+
+interface OverviewInternals {
+    readonly _swipeTracker?: SwipeTrackerInternals;
+    readonly _overview?: {
+        readonly _controls?: {
+            readonly _thumbnailsBox?: ThumbnailsBoxInternals;
+            readonly _workspacesDisplay?: {
+                readonly _swipeTracker?: SwipeTrackerInternals;
+                readonly _workspacesViews?: St.Widget[];
+            };
+        };
+    };
+}
+
+/**
+ * ShellInternals — the one place that reaches into GNOME Shell's private
+ * objects. Every lookup checks the shape it finds before handing it out,
+ * so a GNOME update that renames something degrades to "feature off"
+ * (null) instead of breaking the shell.
+ */
+export class ShellInternals {
+    windowManager(): WindowManagerInternals {
+        return Main.wm as unknown as WindowManagerInternals;
+    }
+
+    workspaceAnimation(): WorkspaceAnimationInternals | null {
+        const animation = (Main.wm as unknown as Partial<WindowManagerInternals>)._workspaceAnimation;
+        if (!animation || typeof animation.animateSwitch !== 'function' ||
+            typeof animation._prepareWorkspaceSwitch !== 'function' || typeof animation._finishWorkspaceSwitch !== 'function')
+            return null;
+        return animation;
+    }
+
+    switchInProgress(): boolean {
+        return (this.workspaceAnimation()?._switchData ?? null) !== null;
+    }
+
+    /** Three-finger swipes on the desktop that switch workspaces. */
+    workspaceSwipeTracker(): SwipeTrackerInternals | null {
+        return this.swipeTracker(this.workspaceAnimation()?._swipeTracker);
+    }
+
+    /** Vertical swipes that open the overview and the app grid. */
+    overviewSwipeTracker(): SwipeTrackerInternals | null {
+        return this.swipeTracker(this.overview()._swipeTracker);
+    }
+
+    /** Swipes inside the overview that scroll between workspaces. */
+    overviewWorkspacesSwipeTracker(): SwipeTrackerInternals | null {
+        return this.swipeTracker(this.overview()._overview?._controls?._workspacesDisplay?._swipeTracker);
+    }
+
+    /** The overview's per-monitor workspace views that exist right now (none while it is closed). */
+    workspacesViews(): WorkspacesViewInternals[] {
+        const displays = this.overview()._overview?._controls?._workspacesDisplay?._workspacesViews ?? [];
+        const views: WorkspacesViewInternals[] = [];
+        for (const display of displays) {
+            // Secondary monitors wrap their view in a SecondaryMonitorDisplay.
+            const candidate = (display as St.Widget & { _workspacesView?: Clutter.Actor })._workspacesView ?? display;
+            if (this.isWorkspacesView(candidate))
+                views.push(candidate);
+        }
+        return views;
+    }
+
+    thumbnailsBox(): ThumbnailsBoxInternals | null {
+        const box = this.overview()._overview?._controls?._thumbnailsBox;
+        return box && typeof box._updateShouldShow === 'function' ? box : null;
+    }
+
+    activitiesIndicators(): ActivitiesIndicatorsInternals | null {
+        const button = (Main.panel.statusArea as unknown as Record<string, Clutter.Actor | undefined>)['activities'];
+        for (const child of button?.get_children() ?? []) {
+            if (typeof (child as Partial<ActivitiesIndicatorsInternals>)._updateExpansion === 'function')
+                return child as ActivitiesIndicatorsInternals;
+        }
+        return null;
+    }
+
+    /** The dots that stand for a workspace, in workspace order (the ones shrinking away are left out). */
+    activitiesDots(indicators: ActivitiesIndicatorsInternals): Clutter.Actor[] {
+        return indicators.get_children().filter(dot => !(dot as WorkspaceDotInternals).destroying);
+    }
+
+    workspacesViewPrototype(): WorkspacesViewInternals | null {
+        const prototype = WorkspacesView.prototype as unknown as Partial<WorkspacesViewInternals>;
+        if (typeof prototype._getInitialBoxes !== 'function' || typeof prototype._updateVisibility !== 'function')
+            return null;
+        return prototype as WorkspacesViewInternals;
+    }
+
+    workspaceActorPrototype(): WorkspaceActorInternals {
+        return Workspace.prototype as unknown as WorkspaceActorInternals;
+    }
+
+    isWorkspacesView(actor: Clutter.Actor | null): actor is WorkspacesViewInternals {
+        return actor instanceof WorkspacesView;
+    }
+
+    private overview(): OverviewInternals {
+        return Main.overview as unknown as OverviewInternals;
+    }
+
+    private swipeTracker(candidate: SwipeTrackerInternals | undefined): SwipeTrackerInternals | null {
+        if (!candidate || typeof candidate._touchpadGesture?._handleEvent !== 'function')
+            return null;
+        return candidate;
+    }
+}
