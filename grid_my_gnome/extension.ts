@@ -17,6 +17,7 @@ import { Logger } from './logger/index.js';
 import { MutterPreferences } from './mutter_preferences/index.js';
 import { CellPlacer, OverviewGrid } from './overview_grid/index.js';
 import { OverviewThumbnails } from './overview_thumbnails/index.js';
+import { OverviewWindowClose } from './overview_window_close/index.js';
 import { PanelIcon } from './panel_icon/index.js';
 import { ShellInternals } from './shell_internals/index.js';
 import { SwitchAnimation } from './switch_animation/index.js';
@@ -36,6 +37,7 @@ interface Runtime {
     readonly popup: SwitcherPopup;
     readonly animation: SwitchAnimation;
     readonly overviewGrid: OverviewGrid;
+    readonly overviewWindowClose: OverviewWindowClose;
     readonly thumbnails: OverviewThumbnails;
     readonly appGrid: AppGridLayout;
     readonly dots: ActivitiesDots;
@@ -78,6 +80,7 @@ export default class GridMyGnomeExtension extends Extension {
         const animation = new SwitchAnimation(internals, new InjectionManager(), layout, resolver, navigator, logger);
         const overviewGrid = new OverviewGrid(
             internals, new InjectionManager(), new CellPlacer(), resolver, navigator, workspaceManager, logger);
+        const overviewWindowClose = new OverviewWindowClose(internals, new InjectionManager());
         const thumbnails = new OverviewThumbnails(internals, new InjectionManager(), logger);
         const appGrid = new AppGridLayout(internals, new InjectionManager(), logger);
         const dots = new ActivitiesDots(internals, new InjectionManager(), navigator, workspaceManager, logger);
@@ -99,7 +102,7 @@ export default class GridMyGnomeExtension extends Extension {
         const panelIcon = new PanelIcon(this, `${this.path}/icons/grid-my-gnome-symbolic.svg`, this.uuid);
 
         this.runtime = {
-            configuration, grid, layout, popup, animation, overviewGrid, thumbnails, appGrid, dots,
+            configuration, grid, layout, popup, animation, overviewGrid, overviewWindowClose, thumbnails, appGrid, dots,
             gestures, shortcuts, builtinKeybindings, panelIcon,
         };
         this.start(this.runtime);
@@ -116,6 +119,7 @@ export default class GridMyGnomeExtension extends Extension {
         runtime.dots.restore();
         runtime.appGrid.restore();
         runtime.thumbnails.restore();
+        runtime.overviewWindowClose.restore();
         runtime.overviewGrid.restore();
         runtime.animation.restore();
         runtime.popup.destroy();
@@ -136,6 +140,7 @@ export default class GridMyGnomeExtension extends Extension {
         });
         runtime.animation.apply();
         runtime.overviewGrid.apply();
+        runtime.overviewWindowClose.apply();
         runtime.thumbnails.hide();
         runtime.appGrid.apply();
         runtime.dots.apply();

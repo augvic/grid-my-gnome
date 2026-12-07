@@ -5,6 +5,7 @@ import type Shell from 'gi://Shell';
 import type St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import { WindowPreview } from 'resource:///org/gnome/shell/ui/windowPreview.js';
 import { Workspace, WorkspaceLayout } from 'resource:///org/gnome/shell/ui/workspace.js';
 import { WorkspacesView } from 'resource:///org/gnome/shell/ui/workspacesView.js';
 
@@ -67,9 +68,28 @@ export interface WorkspaceActorInternals extends St.Widget {
     allocate_align_fill(box: Clutter.ActorBox, xAlign: number, yAlign: number, xFill: boolean, yFill: boolean): void;
 }
 
+/** The close action and lifetime of a window preview in the overview. */
+export interface WindowPreviewInternals extends Shell.WindowPreview {
+    readonly metaWindow: Meta.Window;
+    readonly _workspace: WorkspaceCloseInternals;
+    readonly _destroyed?: boolean;
+    readonly _closeRequested: boolean;
+    _deleteAll(): void;
+}
+
+/** The Shell defers layout after removing a preview from a workspace. */
+export interface WorkspaceCloseInternals extends WorkspaceActorInternals {
+    readonly _windows: WindowPreviewInternals[];
+    readonly _container: Clutter.Actor<WorkspaceLayoutInternals>;
+    readonly _overviewAdjustment: AdjustmentInternals;
+    _layoutFrozenId: number;
+    _doRemoveWindow(window: Meta.Window): void;
+}
+
 /** GNOME's layout for window previews inside a workspace. */
-export interface WorkspaceLayoutInternals {
+export interface WorkspaceLayoutInternals extends Clutter.LayoutManager {
     readonly _container: Clutter.Actor | null;
+    layout_frozen: boolean;
     _adjustSpacingAndPadding(rowSpacing: number | null, columnSpacing: number | null,
         box: Clutter.ActorBox | null): [number | null, number | null, Clutter.ActorBox | null];
 }
@@ -192,6 +212,16 @@ export class ShellInternals {
 
     workspaceActorPrototype(): WorkspaceActorInternals {
         return Workspace.prototype as unknown as WorkspaceActorInternals;
+    }
+
+    workspaceClosePrototype(): WorkspaceCloseInternals | null {
+        const prototype = Workspace.prototype as unknown as Partial<WorkspaceCloseInternals>;
+        return typeof prototype._doRemoveWindow === 'function' ? prototype as WorkspaceCloseInternals : null;
+    }
+
+    windowPreviewPrototype(): WindowPreviewInternals | null {
+        const prototype = WindowPreview.prototype as unknown as Partial<WindowPreviewInternals>;
+        return typeof prototype._deleteAll === 'function' ? prototype as WindowPreviewInternals : null;
     }
 
     workspaceLayoutPrototype(): WorkspaceLayoutInternals | null {
