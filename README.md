@@ -57,6 +57,7 @@ GNOME arranges workspaces in a single line. That works for a handful of them, bu
 - The current workspace sits in the middle, smaller, with the neighbors **above, below, left and right peeking in**.
 - Switching workspaces in the overview **slides in two dimensions**.
 - The one-row thumbnail strip is hidden — the grid already shows where everything is.
+- The **app grid shows only the apps**: the workspaces fade out as it opens.
 
 ### 🎯 A grid indicator
 - After each switch, a small grid of dots shows **where you are**: the current workspace in your **system accent color**, the occupied ones brighter.

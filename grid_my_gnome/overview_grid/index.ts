@@ -30,7 +30,8 @@ export interface GridSource {
  * when the workspace changes. GNOME's overview only knows one axis (and
  * in its vertical mode sizes each workspace from the screen's width, so
  * windows overflow at the top and their titles hide at the bottom); this
- * component takes over where each workspace is placed, and nothing else.
+ * component takes over where each workspace is placed. In the app grid
+ * only the apps are shown: the workspaces fade out as it opens.
  */
 export class OverviewGrid {
     private camera: Camera = { row: 0, column: 0 };
@@ -63,6 +64,8 @@ export class OverviewGrid {
                 original.call(this, placed, 0.5, 0.5, false, false);
             else
                 original.call(this, box, xAlign, yAlign, xFill, yFill);
+            if (self.internals.isWorkspacesView(view))
+                this.opacity = self.appGridOpacity(view);
         });
         this.injections.overrideMethod(viewPrototype, '_updateVisibility', original => function (this: WorkspacesViewInternals): void {
             if (self.safely(() => self.updateVisibility(this)) === null)
@@ -84,6 +87,10 @@ export class OverviewGrid {
         this.workspaceManager.disconnectObject(this);
         this.injections.clear();
         this.applied = false;
+        for (const view of this.internals.workspacesViews()) {
+            for (const workspace of view._workspaces)
+                workspace.opacity = 255;
+        }
         this.relayout();
     }
 
@@ -125,16 +132,24 @@ export class OverviewGrid {
         return fitMode >= 1 ? all : single.interpolate(all, fitMode);
     }
 
+    /** Fully shown in the window picker, gone in the app grid, fading in between. */
+    private appGridOpacity(view: WorkspacesViewInternals): number {
+        const fitMode = Math.min(1, Math.max(0, view._fitModeAdjustment.value));
+        return Math.round(255 * (1 - fitMode));
+    }
+
     /**
-     * Every workspace stays shown. GNOME hides the far ones, but a hidden
-     * workspace lays its windows out only once it shows up again, animating
-     * them from nothing — and hiding it again freezes that animation halfway,
-     * leaving its windows small at the top. Shown from the start, they are laid
-     * out together with the overview's own opening animation.
+     * Every workspace stays shown, except in the app grid (where it would
+     * still take clicks while invisible). GNOME hides the far ones, but a
+     * hidden workspace lays its windows out only once it shows up again,
+     * animating them from nothing — and hiding it again freezes that
+     * animation halfway, leaving its windows small at the top. Shown from the
+     * start, they are laid out together with the overview's own opening.
      */
     private updateVisibility(view: WorkspacesViewInternals): void {
+        const inAppGrid = view._fitModeAdjustment.value >= 1;
         for (const workspace of view._workspaces)
-            workspace.visible = true;
+            workspace.visible = !inAppGrid;
     }
 
     private moveCamera(): void {
