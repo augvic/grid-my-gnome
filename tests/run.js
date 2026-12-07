@@ -87,14 +87,13 @@ const store = () => ({ values: {}, get_boolean(k) { return this.values[k] ?? tru
     get_int(k) { return this.values[k] ?? 0; }, set_int(k, v) { this.values[k] = v; return true; } });
 const logger = { error: (m, e) => print(`ERROR ${m} ${e}`), warn() {}, info() {} };
 const dynamic = new DynamicGrid(manager, store(), store(), store(), { switchInProgress: () => false }, logger);
-const shape = () => `${dynamic.columns()}:${manager.list.map(w => (w.windows ? 'W' : '.') + w.name).join(' ')}`;
 const first = manager.list[0];
 
 dynamic.start();
-check('an empty desktop is one workspace', shape(), '1:.w0');
+check('an empty grid keeps one spare row and column', dynamic.columns() === 2 && manager.list.length === 4, true);
 first.windows = 1;
 dynamic.check();
-check('a window grows a row below and a column on the right', dynamic.columns() === 2 && manager.list.length === 4 && manager.list[0] === first, true);
+check('a window keeps one spare row and column', dynamic.columns() === 2 && manager.list.length === 4 && manager.list[0] === first, true);
 const rightWorkspace = manager.list[1];
 rightWorkspace.windows = 1;
 manager.active = rightWorkspace;

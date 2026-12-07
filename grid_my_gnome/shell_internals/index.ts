@@ -5,7 +5,7 @@ import type Shell from 'gi://Shell';
 import type St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { Workspace } from 'resource:///org/gnome/shell/ui/workspace.js';
+import { Workspace, WorkspaceLayout } from 'resource:///org/gnome/shell/ui/workspace.js';
 import { WorkspacesView } from 'resource:///org/gnome/shell/ui/workspacesView.js';
 
 /** GNOME Shell's TouchpadSwipeGesture (ui/swipeTracker.js), the part this extension uses. */
@@ -58,12 +58,20 @@ export interface WorkspacesViewInternals extends St.Widget {
     readonly _fitModeAdjustment: AdjustmentInternals;
     readonly _overviewAdjustment: AdjustmentInternals;
     _getInitialBoxes(box: Clutter.ActorBox): [Clutter.ActorBox, Clutter.ActorBox];
+    _updateWorkspacesState(): void;
     _updateVisibility(): void;
 }
 
 /** GNOME Shell's Workspace (ui/workspace.js): the actor the overview places, one per workspace. */
 export interface WorkspaceActorInternals extends St.Widget {
     allocate_align_fill(box: Clutter.ActorBox, xAlign: number, yAlign: number, xFill: boolean, yFill: boolean): void;
+}
+
+/** GNOME's layout for window previews inside a workspace. */
+export interface WorkspaceLayoutInternals {
+    readonly _container: Clutter.Actor | null;
+    _adjustSpacingAndPadding(rowSpacing: number | null, columnSpacing: number | null,
+        box: Clutter.ActorBox | null): [number | null, number | null, Clutter.ActorBox | null];
 }
 
 /** GNOME Shell's WorkspaceIndicators (ui/panel.js): the dots, one per workspace, in the Activities button. */
@@ -176,13 +184,19 @@ export class ShellInternals {
 
     workspacesViewPrototype(): WorkspacesViewInternals | null {
         const prototype = WorkspacesView.prototype as unknown as Partial<WorkspacesViewInternals>;
-        if (typeof prototype._getInitialBoxes !== 'function' || typeof prototype._updateVisibility !== 'function')
+        if (typeof prototype._getInitialBoxes !== 'function' || typeof prototype._updateVisibility !== 'function' ||
+            typeof prototype._updateWorkspacesState !== 'function')
             return null;
         return prototype as WorkspacesViewInternals;
     }
 
     workspaceActorPrototype(): WorkspaceActorInternals {
         return Workspace.prototype as unknown as WorkspaceActorInternals;
+    }
+
+    workspaceLayoutPrototype(): WorkspaceLayoutInternals | null {
+        const prototype = WorkspaceLayout.prototype as unknown as Partial<WorkspaceLayoutInternals>;
+        return typeof prototype._adjustSpacingAndPadding === 'function' ? prototype as WorkspaceLayoutInternals : null;
     }
 
     isWorkspacesView(actor: Clutter.Actor | null): actor is WorkspacesViewInternals {

@@ -7,7 +7,7 @@ import type { InjectionManager } from 'resource:///org/gnome/shell/extensions/ex
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import type { Logger } from '../logger/index.js';
-import type { ShellInternals, WorkspaceActorInternals, WorkspacesViewInternals } from '../shell_internals/index.js';
+import type { ShellInternals, WorkspaceActorInternals, WorkspaceLayoutInternals, WorkspacesViewInternals } from '../shell_internals/index.js';
 import type { IndexResolver, WorkspaceGrid } from '../workspace_navigator/index.js';
 
 import type { Camera, CellPlacer, Rect } from './cell_placer/index.js';
@@ -71,6 +71,26 @@ export class OverviewGrid {
             if (self.safely(() => self.updateVisibility(this)) === null)
                 original.call(this);
         });
+        this.injections.overrideMethod(viewPrototype, '_updateWorkspacesState', original => function (this: WorkspacesViewInternals): void {
+            original.call(this);
+            self.keepWorkspaceScalesUniform(this);
+        });
+        const layoutPrototype = this.internals.workspaceLayoutPrototype();
+        if (layoutPrototype) {
+            this.injections.overrideMethod(layoutPrototype, '_adjustSpacingAndPadding', original => function (
+                this: WorkspaceLayoutInternals, rowSpacing: number | null, columnSpacing: number | null,
+                box: Clutter.ActorBox | null,
+            ): ReturnType<WorkspaceLayoutInternals['_adjustSpacingAndPadding']> {
+                const view = this._container?.get_parent()?.get_parent() ?? null;
+                if (!box || !self.internals.isWorkspacesView(view))
+                    return original.call(this, rowSpacing, columnSpacing, box);
+
+                // The Shell shrinks the box according to its distance past the monitor's
+                // bottom edge. Grid cells slide offscreen and need a stable local box.
+                const [rows, columns] = original.call(this, rowSpacing, columnSpacing, null);
+                return [rows, columns, box];
+            });
+        }
 
         this.snapCamera();
         this.workspaceManager.connectObject(
@@ -78,6 +98,8 @@ export class OverviewGrid {
             this);
         this.applied = true;
         this.relayout();
+        for (const view of this.internals.workspacesViews())
+            this.keepWorkspaceScalesUniform(view);
     }
 
     restore(): void {
@@ -90,6 +112,7 @@ export class OverviewGrid {
         for (const view of this.internals.workspacesViews()) {
             for (const workspace of view._workspaces)
                 workspace.opacity = 255;
+            view._updateWorkspacesState();
         }
         this.relayout();
     }
@@ -138,18 +161,17 @@ export class OverviewGrid {
         return Math.round(255 * (1 - fitMode));
     }
 
-    /**
-     * Every workspace stays shown, except in the app grid (where it would
-     * still take clicks while invisible). GNOME hides the far ones, but a
-     * hidden workspace lays its windows out only once it shows up again,
-     * animating them from nothing — and hiding it again freezes that
-     * animation halfway, leaving its windows small at the top. Shown from the
-     * start, they are laid out together with the overview's own opening.
-     */
+    /** Show every workspace in the window picker; the app grid hides them after they fade out. */
     private updateVisibility(view: WorkspacesViewInternals): void {
         const inAppGrid = view._fitModeAdjustment.value >= 1;
         for (const workspace of view._workspaces)
             workspace.visible = !inAppGrid;
+    }
+
+    /** GNOME scales inactive workspaces while scrolling; the grid already sets each cell's size. */
+    private keepWorkspaceScalesUniform(view: WorkspacesViewInternals): void {
+        for (const workspace of view._workspaces)
+            workspace.set_scale(1, 1);
     }
 
     private moveCamera(): void {

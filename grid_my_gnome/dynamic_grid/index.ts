@@ -27,10 +27,10 @@ export type GridListener = (columns: number) => void;
 
 /**
  * DynamicGrid — the workspace grid grows and shrinks on its own, on both
- * axes: there is always exactly one empty row at the bottom and one empty
- * column on the right, and an empty row or column in between disappears
- * as soon as you leave it. Whole rows and columns are added and removed,
- * so every workspace keeps its place relative to its neighbors.
+ * axes. With windows, it keeps one empty row below and one empty column to
+ * the right of the content, and removes empty lines in between when you
+ * leave them. With no windows, it keeps a 2×2 grid so the first empty row
+ * and column are reachable without growing forever.
  *
  * GNOME's own dynamic workspaces work on single workspaces and would
  * break the grid, so they are turned off while this component runs (with
@@ -159,12 +159,16 @@ export class DynamicGrid {
             return;
         }
         this.fillLastRow();
-        if (!this.rowIsEmpty(this.rowCount() - 1))
-            this.appendRow();
-        if (!this.columnIsEmpty(this.width - 1))
-            this.appendColumn();
-        this.removeEmptyRowsInBetween();
-        this.removeEmptyColumnsInBetween();
+        if (this.hasOccupiedWorkspaces()) {
+            if (!this.rowIsEmpty(this.rowCount() - 1))
+                this.appendRow();
+            if (!this.columnIsEmpty(this.width - 1))
+                this.appendColumn();
+            this.removeEmptyRowsInBetween();
+            this.removeEmptyColumnsInBetween();
+        } else {
+            this.keepEmptyGrid();
+        }
         this.publish();
     }
 
@@ -197,6 +201,30 @@ export class DynamicGrid {
             this.workspaceManager.reorder_workspace(workspace, row * width + this.width);
         }
         this.width = width;
+    }
+
+    /** Keep two rows and columns when no workspace has a window. */
+    private keepEmptyGrid(): void {
+        const activeIndex = this.workspaceManager.get_active_workspace_index();
+        if (activeIndex >= 4) {
+            const active = this.workspaceManager.get_workspace_by_index(activeIndex);
+            if (active)
+                this.workspaceManager.reorder_workspace(active, 0);
+        }
+        while (this.workspaceManager.get_n_workspaces() > 4)
+            this.remove(this.workspaceManager.get_n_workspaces() - 1);
+        while (this.workspaceManager.get_n_workspaces() < 4)
+            this.workspaceManager.append_new_workspace(false, global.get_current_time());
+        this.width = 2;
+    }
+
+    /** Whether any workspace contains a window that counts as occupied. */
+    private hasOccupiedWorkspaces(): boolean {
+        for (let index = 0; index < this.workspaceManager.get_n_workspaces(); index++) {
+            if (this.isOccupied(index))
+                return true;
+        }
+        return false;
     }
 
     /** Never the last (spare) row, never the row you are on. */

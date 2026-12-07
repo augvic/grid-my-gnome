@@ -50,7 +50,7 @@ GNOME arranges workspaces in a single line. That works for a handful of them, bu
 ### 🌱 Grows and shrinks on its own
 - Put a window in the **last row** and a new empty row appears below it.
 - Put a window in the **last column** and a new empty column appears on the right.
-- An empty row or column **in between disappears** as soon as you leave it.
+- Empty rows and columns **before later windows disappear** when you leave them. With no windows open, a 2×2 grid lets you switch once right or down without expanding further.
 - Whole rows and columns come and go, so every workspace **keeps its neighbors**.
 
 ### 🔭 An overview that shows the grid
