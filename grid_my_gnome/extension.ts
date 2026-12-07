@@ -7,6 +7,7 @@ import {
     MoveWindowToWorkspaceDirection, MoveWindowToWorkspaceLast, MoveWindowToWorkspaceNumber,
 } from './actions/index.js';
 import { ActivitiesDots } from './activities_dots/index.js';
+import { AppGridLayout } from './app_grid_layout/index.js';
 import { BuiltinKeybindings, type WorkspaceActions } from './builtin_keybindings/index.js';
 import { Configuration } from './configuration/index.js';
 import { DynamicGrid } from './dynamic_grid/index.js';
@@ -36,6 +37,7 @@ interface Runtime {
     readonly animation: SwitchAnimation;
     readonly overviewGrid: OverviewGrid;
     readonly thumbnails: OverviewThumbnails;
+    readonly appGrid: AppGridLayout;
     readonly dots: ActivitiesDots;
     readonly gestures: GestureRouter;
     readonly shortcuts: GnomeShortcuts;
@@ -77,6 +79,7 @@ export default class GridMyGnomeExtension extends Extension {
         const overviewGrid = new OverviewGrid(
             internals, new InjectionManager(), new CellPlacer(), resolver, navigator, workspaceManager, logger);
         const thumbnails = new OverviewThumbnails(internals, new InjectionManager(), logger);
+        const appGrid = new AppGridLayout(internals, new InjectionManager(), logger);
         const dots = new ActivitiesDots(internals, new InjectionManager(), navigator, workspaceManager, logger);
 
         // Actions
@@ -96,7 +99,7 @@ export default class GridMyGnomeExtension extends Extension {
         const panelIcon = new PanelIcon(this, `${this.path}/icons/grid-my-gnome-symbolic.svg`, this.uuid);
 
         this.runtime = {
-            configuration, grid, layout, popup, animation, overviewGrid, thumbnails, dots,
+            configuration, grid, layout, popup, animation, overviewGrid, thumbnails, appGrid, dots,
             gestures, shortcuts, builtinKeybindings, panelIcon,
         };
         this.start(this.runtime);
@@ -111,6 +114,7 @@ export default class GridMyGnomeExtension extends Extension {
         runtime.shortcuts.stop();
         runtime.gestures.restore();
         runtime.dots.restore();
+        runtime.appGrid.restore();
         runtime.thumbnails.restore();
         runtime.overviewGrid.restore();
         runtime.animation.restore();
@@ -133,6 +137,7 @@ export default class GridMyGnomeExtension extends Extension {
         runtime.animation.apply();
         runtime.overviewGrid.apply();
         runtime.thumbnails.hide();
+        runtime.appGrid.apply();
         runtime.dots.apply();
         runtime.gestures.apply();
         runtime.shortcuts.start();

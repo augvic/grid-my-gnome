@@ -76,11 +76,19 @@ interface WorkspaceDotInternals extends Clutter.Actor {
     readonly destroying?: boolean;
 }
 
+/** GNOME Shell's ControlsManagerLayout (ui/overviewControls.js): how the overview splits its space. */
+export interface ControlsLayoutInternals {
+    _getAppDisplayBoxForState(state: number, box: Clutter.ActorBox, searchHeight: number, dashHeight: number,
+        workspacesBox: Clutter.ActorBox, spacing: number): Clutter.ActorBox;
+    layout_changed(): void;
+}
+
 interface OverviewInternals {
     readonly _swipeTracker?: SwipeTrackerInternals;
     readonly _overview?: {
         readonly _controls?: {
             readonly _thumbnailsBox?: ThumbnailsBoxInternals;
+            readonly layout_manager?: Partial<ControlsLayoutInternals>;
             readonly _workspacesDisplay?: {
                 readonly _swipeTracker?: SwipeTrackerInternals;
                 readonly _workspacesViews?: St.Widget[];
@@ -138,6 +146,13 @@ export class ShellInternals {
                 views.push(candidate);
         }
         return views;
+    }
+
+    controlsLayout(): ControlsLayoutInternals | null {
+        const layout = this.overview()._overview?._controls?.layout_manager;
+        if (!layout || typeof layout._getAppDisplayBoxForState !== 'function' || typeof layout.layout_changed !== 'function')
+            return null;
+        return layout as ControlsLayoutInternals;
     }
 
     thumbnailsBox(): ThumbnailsBoxInternals | null {

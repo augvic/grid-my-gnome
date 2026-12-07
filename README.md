@@ -57,7 +57,7 @@ GNOME arranges workspaces in a single line. That works for a handful of them, bu
 - The current workspace sits in the middle, smaller, with the neighbors **above, below, left and right peeking in**.
 - Switching workspaces in the overview **slides in two dimensions**.
 - The one-row thumbnail strip is hidden — the grid already shows where everything is.
-- The **app grid shows only the apps**: the workspaces fade out as it opens.
+- The **app grid shows only the apps**, centered between the search entry and the dash: the workspaces fade out as it opens.
 
 ### 🎯 A grid indicator
 - After each switch, a small grid of dots shows **where you are**: the current workspace in your **system accent color**, the occupied ones brighter.
@@ -179,6 +179,7 @@ grid-my-gnome/                    ← development level: build, tests, packaging
     ├── prefs.ts                  ← composition root (preferences, GTK process)
     ├── actions/                  ← one use case per folder: focus / carry the window, by direction, number or last
     ├── activities_dots/          ← only workspaces in use keep their dot in the Activities button
+    ├── app_grid_layout/          ← centers the app grid, without the workspace strip on top
     ├── builtin_keybindings/      ← adapter: GNOME's workspace shortcuts → actions, in the grid
     ├── configuration/            ← typed snapshot of the settings
     ├── dynamic_grid/             ← rows and columns come and go: always one empty row and one empty column
