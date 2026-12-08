@@ -12,7 +12,7 @@ import type { ShellInternals, WindowPreviewInternals, WorkspaceCloseInternals } 
 const FADE_MS = 150;
 const CLOSE_RESPONSE_MS = 180;
 
-/** Animates window closing and starts the reflow as soon as a closed or dragged preview is removed. */
+/** Animates window closing and starts the reflow as soon as any preview leaves a workspace. */
 export class OverviewWindowClose {
     private readonly fading = new WeakSet<WindowPreviewInternals>();
 
@@ -39,14 +39,13 @@ export class OverviewWindowClose {
         this.injections.overrideMethod(workspacePrototype, '_doRemoveWindow', original => function (
             this: WorkspaceCloseInternals, window: Meta.Window,
         ): void {
-            const preview = this._windows.find(item => item.metaWindow === window);
-            // Removing the source preview can also end its drag, so read its state first.
-            const reflowImmediately = preview && (preview.inDrag || preview._closeRequested || self.fading.has(preview));
             const oldTimeout = this._layoutFrozenId;
 
             original.call(this, window);
 
-            if (reflowImmediately && self.inWindowPicker(this) && this._layoutFrozenId > 0 && this._layoutFrozenId !== oldTimeout) {
+            // GNOME waits 750 ms for the pointer to rest before reflowing; skip that for every
+            // removal (close button, keyboard shortcut, the app itself or a drag) so all reflow alike.
+            if (self.inWindowPicker(this) && this._layoutFrozenId > 0 && this._layoutFrozenId !== oldTimeout) {
                 GLib.source_remove(this._layoutFrozenId);
                 this._layoutFrozenId = 0;
                 this._container.layout_manager.layout_frozen = false;
