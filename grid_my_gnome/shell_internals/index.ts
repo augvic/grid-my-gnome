@@ -56,6 +56,7 @@ export interface AdjustmentInternals {
 export interface WorkspacesViewInternals extends St.Widget {
     readonly _workspaces: St.Widget[];
     readonly _monitorIndex: number;
+    readonly _controls: St.Widget;
     readonly _fitModeAdjustment: AdjustmentInternals;
     readonly _overviewAdjustment: AdjustmentInternals;
     _getInitialBoxes(box: Clutter.ActorBox): [Clutter.ActorBox, Clutter.ActorBox];
@@ -68,9 +69,10 @@ export interface WorkspaceActorInternals extends St.Widget {
     allocate_align_fill(box: Clutter.ActorBox, xAlign: number, yAlign: number, xFill: boolean, yFill: boolean): void;
 }
 
-/** The close action and lifetime of a window preview in the overview. */
+/** The close action and drag state of a window preview in the overview. */
 export interface WindowPreviewInternals extends Shell.WindowPreview {
     readonly metaWindow: Meta.Window;
+    readonly inDrag: boolean;
     readonly _workspace: WorkspaceCloseInternals;
     readonly _destroyed?: boolean;
     readonly _closeRequested: boolean;

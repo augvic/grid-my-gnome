@@ -12,7 +12,7 @@ import type { ShellInternals, WindowPreviewInternals, WorkspaceCloseInternals } 
 const FADE_MS = 150;
 const CLOSE_RESPONSE_MS = 180;
 
-/** Animates the overview's close button and lets the Shell reflow as soon as the preview is removed. */
+/** Animates window closing and starts the reflow as soon as a closed or dragged preview is removed. */
 export class OverviewWindowClose {
     private readonly fading = new WeakSet<WindowPreviewInternals>();
 
@@ -40,12 +40,13 @@ export class OverviewWindowClose {
             this: WorkspaceCloseInternals, window: Meta.Window,
         ): void {
             const preview = this._windows.find(item => item.metaWindow === window);
-            const fromCloseButton = preview && (preview._closeRequested || self.fading.has(preview));
+            // Removing the source preview can also end its drag, so read its state first.
+            const reflowImmediately = preview && (preview.inDrag || preview._closeRequested || self.fading.has(preview));
             const oldTimeout = this._layoutFrozenId;
 
             original.call(this, window);
 
-            if (fromCloseButton && self.inWindowPicker(this) && this._layoutFrozenId > 0 && this._layoutFrozenId !== oldTimeout) {
+            if (reflowImmediately && self.inWindowPicker(this) && this._layoutFrozenId > 0 && this._layoutFrozenId !== oldTimeout) {
                 GLib.source_remove(this._layoutFrozenId);
                 this._layoutFrozenId = 0;
                 this._container.layout_manager.layout_frozen = false;

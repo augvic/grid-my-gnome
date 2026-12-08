@@ -96,6 +96,7 @@ export class OverviewGrid {
         this.workspaceManager.connectObject(
             'active-workspace-changed', () => this.moveCamera(),
             this);
+        global.stage.connectObject('after-update', () => this.resumePendingLayouts(), this);
         this.applied = true;
         this.relayout();
         for (const view of this.internals.workspacesViews())
@@ -107,6 +108,7 @@ export class OverviewGrid {
             return;
         this.stopTween();
         this.workspaceManager.disconnectObject(this);
+        global.stage.disconnectObject(this);
         this.injections.clear();
         this.applied = false;
         for (const view of this.internals.workspacesViews()) {
@@ -172,6 +174,26 @@ export class OverviewGrid {
     private keepWorkspaceScalesUniform(view: WorkspacesViewInternals): void {
         for (const workspace of view._workspaces)
             workspace.set_scale(1, 1);
+    }
+
+    private resumePendingLayouts(): void {
+        if (!Main.overview.visible)
+            return;
+
+        // Reflow can leave Clutter waiting for an allocation after its layout pass.
+        // Run the owning container's layout so the previews and grid keep moving.
+        for (const view of this.internals.workspacesViews()) {
+            if (!view.mapped || view.has_allocation())
+                continue;
+
+            const container = view._monitorIndex === Main.layoutManager.primaryIndex ? view._controls : view.get_parent();
+            if (!container?.mapped)
+                continue;
+
+            const box = container.allocation.copy();
+            if (box.get_width() > 0 && box.get_height() > 0)
+                this.safely(() => container.allocate(box));
+        }
     }
 
     private moveCamera(): void {
