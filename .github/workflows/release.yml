@@ -1,0 +1,61 @@
+# Builds the extension and packages it as a .zip on every version tag (v1.0.0, v1.1.0…),
+# then publishes the .zip on a GitHub release named after the tag.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext libglib2.0-bin
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the tag matches the extension version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('grid_my_gnome/metadata.json'))['version-name'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version-name $version in metadata.json"
+            exit 1
+          fi
+
+      - name: Type-check
+        run: make typecheck
+
+      - name: Build and package
+        run: make pack
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v4
+        with:
+          name: grid-my-gnome@augvic.shell-extension
+          path: dist/grid-my-gnome@augvic.shell-extension.zip
+          if-no-files-found: error
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/grid-my-gnome@augvic.shell-extension.zip \
+            --title "Grid My GNOME $GITHUB_REF_NAME" --generate-notes
