@@ -110,11 +110,33 @@ export interface ControlsLayoutInternals {
     layout_changed(): void;
 }
 
+/** The overview's state as it animates: 0 hidden (desktop), 1 window picker, 2 app grid. */
+export interface OverviewStateInternals extends GObject.Object {
+    readonly value: number;
+}
+
+/** One slot of the dash: an app icon, a drag placeholder or the Show Apps button. */
+export interface DashItemInternals extends Clutter.Actor {
+    readonly child: (St.Widget & { readonly _delegate?: { readonly icon?: { readonly icon: St.Widget } } }) | null;
+    readonly animatingOut?: boolean;
+}
+
+/** GNOME Shell's Dash (ui/dash.js): the overview's row of favorite and running apps. */
+export interface DashInternals extends St.Widget {
+    _maxHeight: number;
+    readonly _box: St.Widget;
+    readonly _background: St.Widget;
+    readonly _showAppsIcon: DashItemInternals;
+    _adjustIconSize(): void;
+}
+
 interface OverviewInternals {
+    readonly dash?: Partial<DashInternals> & Clutter.Actor;
     readonly _swipeTracker?: SwipeTrackerInternals;
     readonly _overview?: {
         readonly _controls?: {
             readonly _thumbnailsBox?: ThumbnailsBoxInternals;
+            readonly _stateAdjustment?: OverviewStateInternals;
             readonly layout_manager?: Partial<ControlsLayoutInternals>;
             readonly _workspacesDisplay?: {
                 readonly _swipeTracker?: SwipeTrackerInternals;
@@ -180,6 +202,19 @@ export class ShellInternals {
         if (!layout || typeof layout._getAppDisplayBoxForState !== 'function' || typeof layout.layout_changed !== 'function')
             return null;
         return layout as ControlsLayoutInternals;
+    }
+
+    /** GNOME's own dash, while it still lives among the overview's controls (Dash to Dock moves it out). */
+    overviewDash(): DashInternals | null {
+        const dash = this.overview().dash;
+        if (!dash || typeof dash._adjustIconSize !== 'function' || !dash._box || !dash._background || !dash._showAppsIcon)
+            return null;
+        return dash as DashInternals;
+    }
+
+    overviewState(): OverviewStateInternals | null {
+        const state = this.overview()._overview?._controls?._stateAdjustment;
+        return state && typeof state.value === 'number' && typeof state.connect === 'function' ? state : null;
     }
 
     thumbnailsBox(): ThumbnailsBoxInternals | null {

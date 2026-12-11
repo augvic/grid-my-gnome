@@ -57,6 +57,7 @@ GNOME arranges workspaces in a single line. That works for a handful of them, bu
 - The current workspace sits in the middle, smaller, with the neighbors **above, below, left and right peeking in**.
 - Switching workspaces in the overview **slides in two dimensions**.
 - The one-row thumbnail strip is hidden — the grid already shows where everything is.
+- GNOME's own dash **floats over the grid** with smaller **32 px icons**, fading in and out with the overview, so the workspace peeking in below never covers it and stays in view behind it. Docks that replace the dash (Dash to Dock and the like) are left alone.
 - The **app grid shows only the apps**, centered between the search entry and the dash: the workspaces fade out as it opens.
 
 ### 🎯 A grid indicator
@@ -188,6 +189,7 @@ grid-my-gnome/                    ← development level: build, tests, packaging
     ├── icons/                    ← the top bar icon
     ├── logger/
     ├── mutter_preferences/       ← Mutter's live workspace preferences
+    ├── overview_dash/            ← floats GNOME's dash over the grid with 32 px icons
     ├── overview_grid/            ← places the overview's workspaces as a grid, neighbors on every side
     │   └── cell_placer/          ← the grid's geometry, pure and unit-tested
     ├── overview_thumbnails/      ← hides the one-row thumbnail strip
