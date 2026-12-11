@@ -7,6 +7,7 @@
 **A dynamic two-dimensional workspace grid for GNOME Shell.**
 Move left and right along a row, up and down along a column — and let the grid grow and shrink on its own.
 
+[![Release](https://img.shields.io/github/v/release/augvic/grid-my-gnome?logo=github)](https://github.com/augvic/grid-my-gnome/releases/latest)
 [![GNOME Shell 51](https://img.shields.io/badge/GNOME%20Shell-51-4A86CF?logo=gnome&logoColor=white)](https://www.gnome.org/)
 [![Wayland](https://img.shields.io/badge/Wayland-native-FFBC00?logo=wayland&logoColor=black)](https://wayland.freedesktop.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
