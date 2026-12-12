@@ -6,6 +6,6 @@
   "session-modes": ["user", "unlock-dialog"],
   "settings-schema": "org.gnome.shell.extensions.grid-my-gnome",
   "gettext-domain": "grid-my-gnome",
-  "version-name": "1.0.0",
+  "version-name": "1.0.1",
   "url": "https://github.com/augvic/grid-my-gnome"
 }
