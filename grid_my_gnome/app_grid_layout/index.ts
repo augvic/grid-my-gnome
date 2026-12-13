@@ -1,6 +1,7 @@
 import Clutter from 'gi://Clutter';
 
 import type { InjectionManager } from 'resource:///org/gnome/shell/extensions/extension.js';
+import { ControlsState } from 'resource:///org/gnome/shell/ui/overviewControls.js';
 
 import type { Logger } from '../logger/index.js';
 import type { ControlsLayoutInternals, ShellInternals } from '../shell_internals/index.js';
@@ -27,6 +28,15 @@ export class AppGridLayout {
             this.logger.warn('Overview layout not found: the app grid keeps its place under the workspaces');
             return;
         }
+        this.injections.overrideMethod(layout, '_computeWorkspacesBoxForState', original => function (
+            this: ControlsLayoutInternals, state: number, box: Clutter.ActorBox, searchHeight: number, dashHeight: number,
+            thumbnailsHeight: number, spacing: number,
+        ): Clutter.ActorBox {
+            const workspacesBox = original.call(this, state, box, searchHeight, dashHeight, thumbnailsHeight, spacing);
+            if (state === ControlsState.APP_GRID)
+                workspacesBox.set_size(workspacesBox.get_width(), 0);
+            return workspacesBox;
+        });
         this.injections.overrideMethod(layout, '_getAppDisplayBoxForState', original => function (
             this: ControlsLayoutInternals, state: number, box: Clutter.ActorBox, searchHeight: number, dashHeight: number,
             workspacesBox: Clutter.ActorBox, spacing: number,

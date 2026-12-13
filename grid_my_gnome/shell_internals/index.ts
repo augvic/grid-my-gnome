@@ -105,6 +105,8 @@ interface WorkspaceDotInternals extends Clutter.Actor {
 
 /** GNOME Shell's ControlsManagerLayout (ui/overviewControls.js): how the overview splits its space. */
 export interface ControlsLayoutInternals {
+    _computeWorkspacesBoxForState(state: number, box: Clutter.ActorBox, searchHeight: number, dashHeight: number,
+        thumbnailsHeight: number, spacing: number): Clutter.ActorBox;
     _getAppDisplayBoxForState(state: number, box: Clutter.ActorBox, searchHeight: number, dashHeight: number,
         workspacesBox: Clutter.ActorBox, spacing: number): Clutter.ActorBox;
     layout_changed(): void;
@@ -199,7 +201,8 @@ export class ShellInternals {
 
     controlsLayout(): ControlsLayoutInternals | null {
         const layout = this.overview()._overview?._controls?.layout_manager;
-        if (!layout || typeof layout._getAppDisplayBoxForState !== 'function' || typeof layout.layout_changed !== 'function')
+        if (!layout || typeof layout._computeWorkspacesBoxForState !== 'function' ||
+            typeof layout._getAppDisplayBoxForState !== 'function' || typeof layout.layout_changed !== 'function')
             return null;
         return layout as ControlsLayoutInternals;
     }
