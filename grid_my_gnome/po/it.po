@@ -45,10 +45,6 @@ msgstr "Lingua"
 msgid "Interface language"
 msgstr "Lingua dell’interfaccia"
 
-#: grid_my_gnome/preferences/general_page/index.ts:24
-msgid "Applies right away"
-msgstr "Si applica subito"
-
 #: grid_my_gnome/preferences/general_page/index.ts:27
 msgid "Grid"
 msgstr "Griglia"
@@ -56,10 +52,6 @@ msgstr "Griglia"
 #: grid_my_gnome/preferences/general_page/index.ts:28
 msgid "Wrap around at the ends"
 msgstr "Ricomincia dalle estremità"
-
-#: grid_my_gnome/preferences/general_page/index.ts:29
-msgid "Past the last row or column you come back to the first one"
-msgstr "Dopo l’ultima riga o colonna si torna alla prima"
 
 #: grid_my_gnome/preferences/general_page/index.ts:32
 msgid "Appearance"

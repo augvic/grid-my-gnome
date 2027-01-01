@@ -50,20 +50,12 @@ msgstr ""
 msgid "Interface language"
 msgstr ""
 
-#: grid_my_gnome/preferences/general_page/index.ts:24
-msgid "Applies right away"
-msgstr ""
-
 #: grid_my_gnome/preferences/general_page/index.ts:27
 msgid "Grid"
 msgstr ""
 
 #: grid_my_gnome/preferences/general_page/index.ts:28
 msgid "Wrap around at the ends"
-msgstr ""
-
-#: grid_my_gnome/preferences/general_page/index.ts:29
-msgid "Past the last row or column you come back to the first one"
 msgstr ""
 
 #: grid_my_gnome/preferences/general_page/index.ts:32

@@ -18,20 +18,19 @@ export class GeneralPage {
         const page = new Adw.PreferencesPage({ title: _('General'), icon_name: 'view-grid-symbolic' });
         const r = this.rows;
 
-        page.add(r.group('', '', [this.defaultsReset.build()]));
+        page.add(r.group('', [this.defaultsReset.build()]));
 
-        page.add(r.group(_('Language'), '', [
-            r.comboRow('language', _('Interface language'), _('Applies right away'), this.languageOptions()),
+        page.add(r.group(_('Language'), [
+            r.comboRow('language', _('Interface language'), this.languageOptions()),
         ]));
 
-        page.add(r.group(_('Grid'), '', [
-                r.switchRow('wrap-around', _('Wrap around at the ends'),
-                    _('Past the last row or column you come back to the first one')),
-            ]));
+        page.add(r.group(_('Grid'), [
+            r.switchRow('wrap-around', _('Wrap around at the ends')),
+        ]));
 
-        page.add(r.group(_('Appearance'), '', [
+        page.add(r.group(_('Appearance'), [
             r.switchRow('show-switcher-popup', _('Show the grid indicator when switching')),
-            r.comboRow('switcher-popup-position', _('Indicator position'), '', [
+            r.comboRow('switcher-popup-position', _('Indicator position'), [
                 { value: 'right', label: _('Right') },
                 { value: 'left', label: _('Left') },
                 { value: 'top', label: _('Top') },

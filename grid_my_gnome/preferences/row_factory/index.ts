@@ -29,32 +29,30 @@ export interface ComboOption {
 export class RowFactory {
     constructor(private readonly settings: Gio.Settings) {}
 
-    group(title: string, description: string, rows: readonly Gtk.Widget[]): Adw.PreferencesGroup {
-        const group = new Adw.PreferencesGroup({ title, description });
+    group(title: string, rows: readonly Gtk.Widget[]): Adw.PreferencesGroup {
+        const group = new Adw.PreferencesGroup({ title });
         for (const row of rows)
             group.add(row);
         return group;
     }
 
-    switchRow(key: string, title: string, subtitle = ''): Adw.SwitchRow {
-        const row = new Adw.SwitchRow({ title, subtitle });
+    switchRow(key: string, title: string): Adw.SwitchRow {
+        const row = new Adw.SwitchRow({ title });
         this.settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
         return row;
     }
 
-    spinRow(key: string, title: string, subtitle: string, range: SpinRange): Adw.SpinRow {
+    spinRow(key: string, title: string, range: SpinRange): Adw.SpinRow {
         const row = Adw.SpinRow.new_with_range(range.min, range.max, range.step);
         row.set_title(title);
-        row.set_subtitle(subtitle);
         row.set_digits(range.digits);
         this.settings.bind(key, row, 'value', Gio.SettingsBindFlags.DEFAULT);
         return row;
     }
 
-    comboRow(key: string, title: string, subtitle: string, options: readonly ComboOption[]): Adw.ComboRow {
+    comboRow(key: string, title: string, options: readonly ComboOption[]): Adw.ComboRow {
         const row = new Adw.ComboRow({
             title,
-            subtitle,
             model: Gtk.StringList.new(options.map(option => option.label)),
         });
         // libadwaita's own item labels stop at 20 characters and end in "…",

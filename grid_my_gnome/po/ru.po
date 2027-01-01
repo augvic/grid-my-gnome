@@ -45,10 +45,6 @@ msgstr "Язык"
 msgid "Interface language"
 msgstr "Язык интерфейса"
 
-#: grid_my_gnome/preferences/general_page/index.ts:24
-msgid "Applies right away"
-msgstr "Применяется сразу"
-
 #: grid_my_gnome/preferences/general_page/index.ts:27
 msgid "Grid"
 msgstr "Сетка"
@@ -56,10 +52,6 @@ msgstr "Сетка"
 #: grid_my_gnome/preferences/general_page/index.ts:28
 msgid "Wrap around at the ends"
 msgstr "Переходить по кругу на краях"
-
-#: grid_my_gnome/preferences/general_page/index.ts:29
-msgid "Past the last row or column you come back to the first one"
-msgstr "После последней строки или столбца вы возвращаетесь к первому"
 
 #: grid_my_gnome/preferences/general_page/index.ts:32
 msgid "Appearance"

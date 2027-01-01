@@ -45,10 +45,6 @@ msgstr "Idioma"
 msgid "Interface language"
 msgstr "Idioma de la interfaz"
 
-#: grid_my_gnome/preferences/general_page/index.ts:24
-msgid "Applies right away"
-msgstr "Se aplica al instante"
-
 #: grid_my_gnome/preferences/general_page/index.ts:27
 msgid "Grid"
 msgstr "Cuadrícula"
@@ -56,10 +52,6 @@ msgstr "Cuadrícula"
 #: grid_my_gnome/preferences/general_page/index.ts:28
 msgid "Wrap around at the ends"
 msgstr "Dar la vuelta en los extremos"
-
-#: grid_my_gnome/preferences/general_page/index.ts:29
-msgid "Past the last row or column you come back to the first one"
-msgstr "Tras la última fila o columna vuelves a la primera"
 
 #: grid_my_gnome/preferences/general_page/index.ts:32
 msgid "Appearance"
